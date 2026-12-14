@@ -4,41 +4,60 @@
 
 /*
   Couleurs et polices du site.
-  Pour changer l'apparence, modifie seulement les valeurs ci-dessous.
+  Les couleurs sont définies deux fois : thème sombre et thème clair (plus bas).
+  Pour changer l'apparence, modifie seulement ces valeurs.
 */
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-display: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
 
-  --color-paper: #f6f4ef;
-  --color-surface: #ffffff;
-  --color-ink: #16181d;
-  --color-muted: #5b6070;
-  --color-line: #e2ded4;
-  --color-accent: #1f4e79;
-  --color-accent-soft: #e3ecf5;
+  /* Thème sombre (par défaut) */
+  --color-bg: #0b0b0c;
+  --color-surface: #161618;
+  --color-surface-2: #212124;
+  --color-ink: #f4f3ef;
+  --color-muted: #a3a3a8;
+  --color-line: #2c2c30;
+  /* Vert citron : pour les fonds (boutons, pastilles). Le texte posé dessus utilise on-accent. */
+  --color-accent: #c8f135;
+  --color-on-accent: #0b0b0c;
+  /* Couleur d'accent pour du TEXTE sur le fond de la page (contraste suffisant) */
+  --color-accent-ink: #c8f135;
+  /* Carte inversée du haut de page */
+  --color-invert: #f4f3ef;
+  --color-on-invert: #0b0b0c;
+  --color-on-invert-muted: #55555c;
 }
 
-/* Mode sombre automatique, selon le réglage de l'appareil */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #0f1115;
-    --color-surface: #171a21;
-    --color-ink: #e8e6e1;
-    --color-muted: #9aa0ad;
-    --color-line: #262a33;
-    --color-accent: #8fbbe8;
-    --color-accent-soft: #1b2635;
-  }
+/* Thème clair : crème + encre, le vert citron reste pour les fonds */
+[data-theme='light'] {
+  --color-bg: #f3f1ea;
+  --color-surface: #ffffff;
+  --color-surface-2: #ebe8df;
+  --color-ink: #111113;
+  --color-muted: #5c5c63;
+  --color-line: #dedad0;
+  --color-accent: #c8f135;
+  --color-on-accent: #0b0b0c;
+  --color-accent-ink: #4a6700;
+  --color-invert: #111113;
+  --color-on-invert: #f4f3ef;
+  --color-on-invert-muted: #b3b3b8;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
 }
 
 body {
-  @apply bg-paper text-ink font-sans antialiased;
+  @apply bg-bg text-ink font-sans antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 h1,
@@ -55,11 +74,31 @@ p {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
+}
+
+/* Bandeau défilant */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 32s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  body {
+    transition: none;
   }
 }

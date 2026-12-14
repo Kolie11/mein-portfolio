@@ -1,7 +1,9 @@
-// Les deux langues du site
-export type Lang = 'de' | 'en'
+// Les trois langues du site
+export type Lang = 'de' | 'en' | 'fr'
 
-// Un texte dans les deux langues
+export const LANGS: Lang[] = ['de', 'en', 'fr']
+
+// Un texte dans les trois langues
 export type T = Record<Lang, string>
 
 export type Link = {
@@ -13,18 +15,22 @@ export type CaseStudy = {
   id: string
   title: T
   role: T
+  // Laisse "" si tu ne veux pas afficher de date
   period: string
-  // Une phrase d'accroche affichée sous le titre
   summary: T
-  // Les étapes de l'étude de cas : problème, approche, résultat
   problem: T
   approach: T[]
   result: T
   tech: string[]
-  // Chemin d'une capture d'écran dans /public (ex. "/projects/kaasen.png").
-  // Laisse vide ("") pour afficher un visuel neutre à la place.
+  // Chemin d'une capture d'écran dans /public (ex. "/projects/kaasen.png"), ou "" pour un visuel neutre
   image: string
   links: Link[]
+}
+
+export type Service = {
+  title: T
+  text: T
+  tags: string[]
 }
 
 export type Job = {

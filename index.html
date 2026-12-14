@@ -6,19 +6,29 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Titre de l'onglet et aperçu quand le lien est partagé (LinkedIn, e-mail…) -->
-    <title>Fassou Mathias Kolie – Frontend-Entwickler & UX/UI-Designer</title>
+    <title>Fassou Mathias Kolie – UX/UI-Designer & Frontend-Entwickler</title>
     <meta
       name="description"
-      content="Portfolio von Fassou Mathias Kolie: Frontend-Entwicklung mit React und UX/UI-Design mit Figma. Masterstudent Mensch-Technik-Interaktion, Hochschule Ruhr West."
+      content="Portfolio von Fassou Mathias Kolie: UX/UI-Design mit Figma und Frontend-Entwicklung mit React. Masterstudent Mensch-Technik-Interaktion, Hochschule Ruhr West."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Fassou Mathias Kolie – Frontend-Entwickler & UX/UI-Designer" />
+    <meta property="og:title" content="Fassou Mathias Kolie – UX/UI-Designer & Frontend-Entwickler" />
     <meta
       property="og:description"
-      content="React, UX/UI-Design mit Figma und KI-gestützte Entwicklung. Verfügbar als Werkstudent."
+      content="UX/UI-Design, React und KI-gestützte Workflows. Verfügbar als Werkstudent."
     />
-    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <meta property="og:image" content="/photo.jpg" />
+
+    <!-- Applique le thème (clair/sombre) avant l'affichage, pour éviter un flash -->
+    <script>
+      try {
+        var saved = localStorage.getItem('portfolio-theme')
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
